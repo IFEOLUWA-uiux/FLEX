@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060e0b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FLEX">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="./assets/icon-167.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./assets/icon-152.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="./assets/icon-120.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>FLEX — Crypto Security Scanner</title>
+  <meta name="description" content="Scan wallets, tokens, contracts and links before you trust them.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- Auth screen -->
+  <section class="login" id="loginScreen">
+    <div class="login__story">
+      <div class="brand"><span class="brand__mark">F</span><span>FLEX</span></div>
+      <div>
+        <h1>Scan before you sign.</h1>
+        <p>FLEX is your crypto security scanner. Check wallets, tokens, contracts and links before you trust them.</p>
+      </div>
+      <div class="login__proof">
+        <div><strong>Scanner</strong><span>Check anything suspicious</span></div>
+        <div><strong>Portfolio</strong><span>Track your wallets</span></div>
+        <div><strong>Watchlists</strong><span>Follow smart money</span></div>
+      </div>
+    </div>
+    <div class="login__card" id="authCard">
+      <div class="brand brand--word"><span class="brand__mark">F</span><span>FLEX</span></div>
+      <div class="authTabs">
+        <button class="is-active" type="button" data-auth-tab="signin">Sign in</button>
+        <button type="button" data-auth-tab="signup">Sign up</button>
+      </div>
+      <form class="authPanel is-active" id="signInForm" data-auth-panel="signin">
+        <div><h2>Welcome back</h2></div>
+        <div id="signInError" class="authError" style="display:none"></div>
+        <label>Username or Gmail<input id="signInLogin" autocomplete="username" placeholder="username or name@gmail.com"></label>
+        <label>Password<input id="signInPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+        <label class="checkLine"><input id="keepSignedIn" type="checkbox"> Keep me signed in</label>
+        <button class="button button--primary" type="submit">Sign in</button>
+        <button class="linkButton" type="button" data-auth-tab="forgot">Forgot password?</button>
+      </form>
+      <form class="authPanel" id="signUpForm" data-auth-panel="signup">
+        <div>
+          <h2>Create your FLEX account</h2>
+          <p>Use your username, Gmail, and password. FLEX will send a code to confirm your email.</p>
+        </div>
+        <label>Username<input id="signUpUsername" autocomplete="username" placeholder="Choose username"></label>
+        <div class="suggestions" id="signUpUsernameSuggestions"></div>
+        <label>Gmail<input id="signUpEmail" type="email" autocomplete="email" placeholder="name@gmail.com"></label>
+        <label>Password<input id="signUpPassword" type="password" autocomplete="new-password" placeholder="Create password"></label>
+        <button class="button button--primary" type="submit">Send confirmation code</button>
+      </form>
+      <form class="authPanel" id="verifyForm" data-auth-panel="verify">
+        <div><h2>Enter confirmation code</h2><p id="verifyText">Enter the code FLEX sent to your Gmail.</p></div>
+        <div class="codePreview" id="verifyDemoCode">Check inbox and spam.</div>
+        <label>Confirmation code<input id="verifyCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></label>
+        <button class="button button--primary" type="submit">Confirm and enter FLEX</button>
+        <button class="linkButton" type="button" data-auth-tab="signup">Change details</button>
+      </form>
+      <form class="authPanel" id="forgotForm" data-auth-panel="forgot">
+        <div><h2>Reset password</h2><p>Enter your Gmail and FLEX will send a reset code.</p></div>
+        <label>Gmail<input id="resetEmail" type="email" autocomplete="email" placeholder="name@gmail.com"></label>
+        <button class="button button--primary" type="submit">Send reset code</button>
+        <button class="linkButton" type="button" data-auth-tab="signin">Back to sign in</button>
+      </form>
+      <form class="authPanel" id="resetForm" data-auth-panel="reset">
+        <div><h2>Choose new password</h2><p id="resetText">Enter the code from Gmail, then set your new password.</p></div>
+        <div class="codePreview" id="resetDemoCode">Check inbox and spam.</div>
+        <label>Reset code<input id="resetCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"></label>
+        <label>New password<input id="newPassword" type="password" autocomplete="new-password" placeholder="New password"></label>
+        <button class="button button--primary" type="submit">Update password</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Single header — mobile only, 56px -->
+  <header class="appHeader" id="appHeader">
+    <span class="appHeader__brand">FLEX</span>
+    <div class="appHeader__actions">
+      <button class="appHeader__btn" id="mobileSearchButton" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      </button>
+      <button class="appHeader__avatar" id="mobileProfileButton" aria-label="Profile">
+        <span class="avatarFallback" id="headerAvatarFallback">?</span>
+        <span class="avatarImg" id="headerAvatarImg"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop sidebar + main -->
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand__mark">F</span><span>FLEX</span></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar__note">
+        <small>© 2026 FLEX · flexscan.xyz</small>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topBar">
+        <span class="topBrand">FLEX</span>
+        <div class="topBarActions">
+          <button class="iconButton" id="searchButton" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </button>
+          <button class="profileBox" id="profileButton" aria-label="Profile">
+            <span class="avatarFallback" id="desktopAvatarFallback">?</span>
+            <span class="avatarImg" id="desktopAvatarImg"></span>
+          </button>
+        </div>
+      </div>
+      <section id="page"></section>
+    </main>
+  </div>
+
+  <!-- Bottom nav — mobile only -->
+  <nav class="bottomNav" id="bottomNav" aria-label="Main navigation"></nav>
+
+  <!-- Search modal -->
+  <div class="modal" id="searchModal" aria-hidden="true">
+    <div class="modal__panel">
+      <div class="modal__head"><strong>Quick scan</strong><button class="iconButton" data-close-modal="searchModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button></div>
+      <div class="searchPanel">
+        <input id="quickInput" placeholder="Paste wallet, token, link or contract">
+        <button class="button button--primary" id="quickCheck">Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR modal -->
+  <div class="modal" id="qrModal" aria-hidden="true">
+    <div class="modal__panel">
+      <div class="modal__head"><strong>Scan QR code</strong><button class="iconButton" data-close-modal="qrModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button></div>
+      <video id="qrVideo" playsinline muted></video>
+      <canvas id="qrCanvas"></canvas>
+      <p class="sub" style="margin-top:8px">Point your camera at a wallet address or QR code.</p>
+      <div class="qrDecoded" id="qrDecoded" hidden></div>
+      <div class="modalActions">
+        <button class="button button--primary" id="startQrCamera">Start camera</button>
+        <label class="button">Upload image<input id="qrFile" type="file" accept="image/*" hidden></label>
+        <button class="button" id="scanDecodedQr" hidden>Scan this</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding modal -->
+  <div class="modal" id="onboardingModal" aria-hidden="true">
+    <div class="modal__panel onboarding__panel">
+      <div class="onboarding__logo">
+        <div class="onboarding__icon-wrap">F</div>
+        <h2>Welcome to FLEX</h2>
+        <p>Your crypto security scanner. Scan before you sign.</p>
+      </div>
+      <div class="onboarding__steps">
+        <div class="onboarding__step">
+          <div class="onboarding__step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          </div>
+          <div><strong>Scan anything suspicious</strong><p>Paste tokens, wallets, contracts, or links. FLEX tells you if it's safe, risky, or dangerous — in plain English.</p></div>
+        </div>
+        <div class="onboarding__step">
+          <div class="onboarding__step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M16 12h2"/></svg>
+          </div>
+          <div><strong>Monitor your wallets</strong><p>Add public wallet addresses. FLEX tracks balances, tokens, and alerts you to risky activity.</p></div>
+        </div>
+        <div class="onboarding__step">
+          <div class="onboarding__step-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div><strong>Follow smart money</strong><p>Track whale wallets and smart traders. Get alerts when they make moves.</p></div>
+        </div>
+      </div>
+      <p class="onboarding__trust">🔒 FLEX only reads public addresses. It cannot move, spend, or access your funds.</p>
+      <button class="button button--primary onboarding__cta" id="onboardingDone">Get started</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

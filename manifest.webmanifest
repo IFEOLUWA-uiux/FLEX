@@ -1,0 +1,17 @@
+{
+  "name": "FLEX",
+  "short_name": "FLEX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09110f",
+  "theme_color": "#09110f",
+  "description": "Wallet tracking and scam checks for crypto users.",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "./assets/icon-167.png", "sizes": "167x167", "type": "image/png" },
+    { "src": "./assets/icon-152.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "./assets/icon-120.png", "sizes": "120x120", "type": "image/png" }
+  ]
+}
